@@ -1,0 +1,23 @@
+.featured-section {
+  margin-bottom: 3rem;
+}
+
+.featured-section .section-header {
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #2563eb;
+  padding-left: 1rem;
+}
+
+.featured-section .section-header h2 {
+  color: #0f172a;
+}
+
+.featured-section .section-header p {
+  color: #64748b;
+}
+
+.featured-section .courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}

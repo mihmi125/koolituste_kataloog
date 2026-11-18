@@ -9,7 +9,7 @@
 }
 
 h1 {
-    font-size: rem;
+    font-size: 2.5rem;
 }
 
 #navbar ul {
@@ -17,7 +17,7 @@ h1 {
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding-top: 1rem;
+    padding-top: 0.5rem;
 }
 
 #navbar ul li a {
@@ -29,4 +29,9 @@ h1 {
 #navbar li {
     display: list-item;
     unicode-bidi: isolate;
+}
+
+#navbar li:hover {
+    background-color: lightgray;
+    border-radius: 5px;
 }
