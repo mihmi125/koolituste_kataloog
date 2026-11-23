@@ -1,23 +1,17 @@
-.featured-section {
-  margin-bottom: 3rem;
-}
+.featured-section { margin-bottom: 3rem; }
 
 .featured-section .section-header {
   margin-bottom: 1.5rem;
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid var(--accent);
   padding-left: 1rem;
 }
 
-.featured-section .section-header h2 {
-  color: #0f172a;
-}
+.featured-section .section-header h2 { font-size: 1.6rem; }
 
-.featured-section .section-header p {
-  color: #64748b;
-}
+.featured-section .section-header p { color: var(--text); }
 
 .featured-section .courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }

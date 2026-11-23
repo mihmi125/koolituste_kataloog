@@ -1,11 +1,11 @@
 import "./Footer.css"
 
 function Footer() {
-    <div>
-        <footer id="footer"> 
-            <p>Õpikeskus - info@opikeskus.ee - 5555 1234</p> 
-        </footer>
-    </div>
+  return (
+    <footer id="contact" className="footer">
+        <p>Õpikeskus · info@opikeskus.ee · 5555 1234</p>
+    </footer>
+  )
 }
 
-export default 
+export default Footer;

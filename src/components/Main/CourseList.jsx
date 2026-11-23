@@ -1,5 +1,5 @@
 import CourseCard from './CourseCard.jsx'
-import './CourseCard.css'
+import './CourseList.css'
 
 function CourseList({ courses }) {
     return(

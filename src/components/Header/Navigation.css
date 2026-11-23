@@ -1,37 +1,70 @@
-#navbar {
-    background: white;
-    color: black;
-    position: sticky;
-    top: 0;
-    display: flex;
-    justify-content: space-between;
-    padding: 0.5rem;
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
 }
 
-h1 {
-    font-size: 2.5rem;
+#navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: -1rem;
+}
+
+#navbar hr {
+  align-self: stretch;
+  margin: 0.15rem 0;
+  border: 0;
+  border-left: 0.5px solid var(--border);
+}
+
+#navbar > div:first-child {
+  margin-right: auto;
+}
+
+#navbar h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 #navbar ul {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding-top: 0.5rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
 }
 
 #navbar ul li a {
-    color: black;
-    padding: 0.75rem;
-    margin: 0 0.25rem
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  color: var(--text-h);
+  font-weight: 500;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-#navbar li {
-    display: list-item;
-    unicode-bidi: isolate;
+#navbar ul li a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-#navbar li:hover {
-    background-color: lightgray;
-    border-radius: 5px;
+header > hr {
+  height: 3px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed, #4f46e5);
+}
+
+@media (max-width: 560px) {
+  #navbar { flex-wrap: wrap; justify-content: center; }
+  #navbar hr { display: none; }
+  #navbar > div:first-child { margin-right: 0; }
 }
