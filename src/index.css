@@ -1,9 +1,11 @@
 :root {
   --bg: #f5f6fa;
   --surface: #ffffff;
+  --text-light: #94a3b8;
   --text: #475569;
   --text-h: #0f172a;
   --border: #e2e8f0;
+  --border2: #cbd5e1;
   --accent: #4f46e5;
   --accent-soft: #eef2ff;
   --radius: 14px;

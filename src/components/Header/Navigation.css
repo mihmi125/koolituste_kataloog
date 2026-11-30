@@ -68,3 +68,11 @@ header > hr {
   #navbar hr { display: none; }
   #navbar > div:first-child { margin-right: 0; }
 }
+#navbar ul li.fav-count {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}

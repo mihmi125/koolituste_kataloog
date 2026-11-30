@@ -1,25 +1,46 @@
+import { useState, useContext } from "react"
 import './App.css'
 import Navbar from './components/Header/Navigation.jsx'
 import Footer from './components/Footing/Footer.jsx'
-import CategoryList from './components/Main/CategoryList.jsx'
-import CourseList from './components/Main/CourseList.jsx'
-import FeaturedCourses from './components/Main/FeaturedCourses.jsx'
-import PageHeading from './components/Main/PageHeading.jsx'
+import CategoryList from './components/Main/CategoryList/CategoryList.jsx'
+import CourseList from './components/Main/Courses/CourseList.jsx'
+import FeaturedCourses from './components/Main/Courses/FeaturedCourses.jsx'
+import PageHeading from './components/Main/PageHeading/PageHeading.jsx'
+import Search from "./components/Main/Search/Search.jsx"
 import { courses, categories } from "./data/CourseData.js"
+import { FavoritesContext } from "./context/FavoritesContext.jsx"
+
 
 function App() {
+  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("Kõik")
+  const [onlyFavorites, setOnlyFavorites] = useState(false)
+  const { favorites } = useContext(FavoritesContext)
+
+  const filteredCourses = courses.filter((course) =>
+    course.title.toLowerCase().includes(query.toLowerCase()) &&
+    (selectedCategory === "Kõik" || course.category === selectedCategory) &&
+    (!onlyFavorites || favorites.includes(course.id))
+);
+
   return (
     <div className="app">
       <Navbar />
       <main id="home">
         <PageHeading />
-        <CategoryList categories={categories} />
-        <FeaturedCourses courses={courses} />
-        <CourseList courses={courses} />
+        <CategoryList
+          categories={categories}
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+          onlyFavorites={onlyFavorites}
+          onToggleFavorites={() => setOnlyFavorites((current) => !current)}
+        />
+        <Search query={query} setQuery={setQuery} />
+        {query === "" && <FeaturedCourses courses={courses} />}
+        <CourseList courses={filteredCourses} />
       </main>
       <Footer />
     </div>
   )
 }
-
 export default App

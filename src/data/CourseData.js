@@ -2,7 +2,9 @@ export const categories = [
   "Kõik",
   "Veebiarendus",
   "Andmetöötlus ja AI",
-  "Disain ja UX"
+  "Disain ja UX",
+  "Küberturvalisus",
+  "Projektijuhtimine"
 ];
 
 export const courses = [
@@ -75,6 +77,85 @@ export const courses = [
     category: "Veebiarendus",
     instructor: "Anna",
     isFeatured: false
+  },
+  {
+    id: 8,
+    title: "TypeScript praktikas",
+    description: "Tüübikindel arendus suurtes Reacti ja Node.js projektides ning levinumate vigade ennetamine.",
+    duration: "28 tundi",
+    price: "410 €",
+    category: "Veebiarendus",
+    instructor: "Rasmus Kask",
+    isFeatured: false
+  },
+  {
+    id: 9,
+    title: "Masinõppe sissejuhatus",
+    description: "Juhendatud ja juhendamata õppe algoritmid, mudelite treenimine ja hindamine Scikit-learniga.",
+    duration: "50 tundi",
+    price: "590 €",
+    category: "Andmetöötlus ja AI",
+    instructor: "Kertu Saar",
+    isFeatured: true
+  },
+  {
+    id: 10,
+    title: "Disainisüsteemid Figmas",
+    description: "Komponentide teegid, muutujad, stiilijuhendid ja sujuv koostöö disainerite ning arendajate vahel.",
+    duration: "18 tundi",
+    price: "310 €",
+    category: "Disain ja UX",
+    instructor: "Liis Mänd",
+    isFeatured: false
+  },
+  {
+    id: 11,
+    title: "Veebirakenduste turvalisus",
+    description: "OWASP Top 10 turvariskid, autentimise parimad praktikad ja haavatavuste ennetamine koodis.",
+    duration: "24 tundi",
+    price: "440 €",
+    category: "Küberturvalisus",
+    instructor: "Tõnis Lepik",
+    isFeatured: false
+  },
+  {
+    id: 12,
+    title: "Eetiline häkkimine algajatele",
+    description: "Sissejuhatus läbistustestimisse, võrguliikluse analüüsi ja süsteemide kaitsmisesse.",
+    duration: "36 tundi",
+    price: "540 €",
+    category: "Küberturvalisus",
+    instructor: "Tõnis Lepik",
+    isFeatured: false
+  },
+  {
+    id: 13,
+    title: "Agiilne tarkvaraarendus ja Scrum",
+    description: "Sprintide planeerimine, retrospektiivid ja tooteomaniku roll kaasaegses arendusmeeskonnas.",
+    duration: "16 tundi",
+    price: "290 €",
+    category: "Projektijuhtimine",
+    instructor: "Katrin Oja",
+    isFeatured: false
+  },
+  {
+    id: 14,
+    title: "Node.js ja REST API arendus",
+    description: "Serveripoolsete rakenduste loomine Expressi, andmebaaside ja JWT autentimisega.",
+    duration: "38 tundi",
+    price: "460 €",
+    category: "Veebiarendus",
+    instructor: "Rasmus Kask",
+    isFeatured: false
+  },
+  {
+    id: 15,
+    title: "SQL ja relatsioonilised andmebaasid",
+    description: "Andmemudelite projekteerimine, keerukad päringud, indeksid ja jõudluse optimeerimine PostgreSQL-is.",
+    duration: "22 tundi",
+    price: "330 €",
+    category: "Andmetöötlus ja AI",
+    instructor: "Marko Kuusk",
+    isFeatured: false
   }
 ];
-

@@ -27,3 +27,18 @@
   background: var(--accent-soft);
   color: var(--accent);
 }
+
+button.category-badge {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.category-badge.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.category-badge.active:hover { color: #fff; background: var(--accent); }
+
+.fav-filter { margin-left: auto; }

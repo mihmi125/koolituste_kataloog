@@ -14,6 +14,7 @@ function FeaturedCourses({ courses }) {
         {featured.map((course) => (
           <CourseCard
             key={course.id}
+            id={course.id}
             title={course.title}
             description={course.description}
             duration={course.duration}

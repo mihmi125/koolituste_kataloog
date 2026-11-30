@@ -8,10 +8,14 @@ function CourseList({ courses }) {
                 <h2>Kõik koolitused</h2>
                 <p>Tutvu meie täieliku koolituskavaga</p>
             </div>
+            {courses.length === 0 && (
+                <p className="no-results">Sobivaid koolitusi ei leitud. Proovi muuta otsingut või filtrit.</p>
+            )}
             <div className="courses-grid">
                 {courses.map((course) => (
                     <CourseCard
                     key={course.id}
+                    id={course.id}
                     title={course.title}
                     description={course.description}
                     duration={course.duration}
