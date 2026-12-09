@@ -1,4 +1,4 @@
-import { useState, useContext } from "react"
+import { useState, useContext, useRef } from "react"
 import './App.css'
 import Navbar from './components/Header/Navigation.jsx'
 import Footer from './components/Footing/Footer.jsx'
@@ -16,6 +16,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("Kõik")
   const [onlyFavorites, setOnlyFavorites] = useState(false)
   const { favorites } = useContext(FavoritesContext)
+  const lastSearchRef = useRef("")
 
   const filteredCourses = courses.filter((course) =>
     course.title.toLowerCase().includes(query.toLowerCase()) &&
@@ -34,8 +35,10 @@ function App() {
           onSelect={setSelectedCategory}
           onlyFavorites={onlyFavorites}
           onToggleFavorites={() => setOnlyFavorites((current) => !current)}
+          lastSearchRef={lastSearchRef}
+          setQuery={setQuery}
         />
-        <Search query={query} setQuery={setQuery} />
+        <Search query={query} setQuery={setQuery} lastSearchRef={lastSearchRef} />
         {query === "" && <FeaturedCourses courses={courses} />}
         <CourseList courses={filteredCourses} />
       </main>

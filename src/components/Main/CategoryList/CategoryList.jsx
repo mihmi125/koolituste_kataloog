@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import "./CategoryList.css";
 
-function CategoryList({ categories, selected, onSelect, onlyFavorites, onToggleFavorites }) {
+function CategoryList({ categories, selected, onSelect, onlyFavorites, onToggleFavorites, lastSearchRef, setQuery }) {
   return (
     <section id="categories" className="category-section">
       <h2>Koolituste kategooriad</h2>
@@ -16,14 +17,23 @@ function CategoryList({ categories, selected, onSelect, onlyFavorites, onToggleF
             {category}
           </button>
         ))}
-        <button
-          type="button"
-          className={`category-badge fav-filter ${onlyFavorites ? "active" : ""}`}
-          aria-pressed={onlyFavorites}
-          onClick={onToggleFavorites}
-        >
-          Ainult lemmikud
-        </button>
+        <Fragment>
+          <button
+            type="button"
+            className={`category-badge fav-filter ${onlyFavorites ? "active" : ""}`}
+            aria-pressed={onlyFavorites}
+            onClick={onToggleFavorites}
+          >
+            Ainult lemmikud
+          </button>
+          <button
+            type="button"
+            className="category-badge"
+            onClick={() => setQuery(lastSearchRef.current)}
+          >
+            Taasta viimane otsing
+          </button>
+        </Fragment>
       </div>
     </section>
   )}
