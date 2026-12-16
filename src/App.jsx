@@ -9,6 +9,7 @@ import PageHeading from './components/Main/PageHeading/PageHeading.jsx'
 import Search from "./components/Main/Search/Search.jsx"
 import { categories } from "./data/CourseData.js"
 import { FavoritesContext } from "./context/FavoritesContext.jsx"
+import AddCourseForm from "./components/Main/AddCourseForm.jsx"
 
 function App() {
   const [courses, setCourses] = useState([]);
@@ -17,6 +18,9 @@ function App() {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const { favorites } = useContext(FavoritesContext);
   const lastSearchRef = useRef("");
+  const handleCourseAdded = (newCourse) => {
+  setCourses((prevCourses) => [...prevCourses, newCourse]);
+  };
 
   useEffect(() => {
     fetch("http://localhost:3001/api/courses")
@@ -47,6 +51,7 @@ function App() {
         />
         <Search query={query} setQuery={setQuery} lastSearchRef={lastSearchRef} />
         {query === "" && <FeaturedCourses courses={courses} />}
+        <AddCourseForm categories={categories} onCourseAdded={handleCourseAdded} />
         <CourseList courses={filteredCourses} />
       </main>
       <Footer />
